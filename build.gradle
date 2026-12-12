@@ -63,7 +63,8 @@ tasks.test {
 
 tasks.register("run", JavaExec) {
 	classpath = sourceSets.test.runtimeClasspath
-	mainClass = pluginMainClass
+	// -PdebugLogger also loads the quest debug logger (src/test/java/com/questhelper/debug)
+	mainClass = project.hasProperty("debugLogger") ? 'com.questhelper.debug.QuestDebugLoggerPluginTest' : pluginMainClass
 
 	jvmArgs "-ea"
 	args "--developer-mode", "--debug"
